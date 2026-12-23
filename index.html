@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammed Isayev | Bug bounty hunter and web security researcher</title>
+<meta name="claude:search" content="A single-page personal portfolio for Muhammed Isayev, a bug bounty hunter and web application security researcher. White page with red accents and an animated network background. Sections for about, grouped skills, hands-on labs and links. Sample content is marked and meant to be replaced.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one long page over a fixed animated background canvas that reacts to scroll; star banners separate sections. */
+:root{
+  --bg:#05070c; --bg-rgb:5,7,12; --panel:#0b0f17; --line:#1b2230;
+  --silver:#d8dee8; --muted:#8892a3; --red:#e5322d; --accent-rgb:229,50,45; --on-accent:#fff;
+  --display:'Anton',Impact,sans-serif; --body:'Manrope',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+       
+  color-scheme:dark;
+}
+:root[data-palette="light"]{--bg:#eef1f6;--bg-rgb:238,241,246;--panel:#ffffff;--line:#d3d9e3;--silver:#141a26;--muted:#5d6779;--red:#d3241f;--accent-rgb:211,36,31;--on-accent:#fff;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--bg)}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body{background:transparent;color:var(--silver);font-family:var(--body);line-height:1.65;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.02em;line-height:1.02;text-wrap:balance}
+.wrap{width:min(1100px,100% - 32px);margin-inline:auto}
+section{padding:90px 0}
+.tag{font-family:var(--mono);font-size:.78rem;color:var(--red);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+h2{font-size:clamp(2.2rem,6vw,3.8rem);margin-bottom:36px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:rgba(var(--bg-rgb),.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.logo{font-family:var(--display);font-size:1.4rem;text-decoration:none;letter-spacing:.06em}
+.logo b{color:var(--red)}
+nav ul{display:flex;gap:22px;list-style:none;padding:0;overflow-x:auto}
+nav ul a{font-family:var(--mono);font-size:.76rem;text-decoration:none;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;transition:.15s}
+nav ul a:hover{color:var(--silver)}
+@media(max-width:640px){.logo{display:none}nav ul{gap:16px}}
+</style>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">M<b>.</b>ISAYEV</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#practice">Labs</a></li>
+      <li><a href="#links">Profiles</a></li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+#top{position:relative;padding:100px 0 90px;overflow:hidden}
+#radar{position:absolute;right:-8%;top:50%;width:min(720px,110vw);aspect-ratio:1;transform:translateY(-50%);z-index:0;opacity:.9}
+#radar .sweep{transform-origin:200px 200px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#radar .blip{animation:blip 6s linear infinite}
+@keyframes blip{0%,100%{opacity:.15}10%{opacity:1}}
+#top .wrap{position:relative;z-index:1}
+#top h1{font-size:clamp(3.4rem,12vw,8rem);margin-bottom:16px}
+#top h1 span{color:var(--red)}
+.lead{font-size:1.15rem;color:var(--muted);max-width:52ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:0}
+.btn{font-family:var(--mono);font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;padding:13px 22px;border:1px solid var(--silver);text-decoration:none;transition:.2s;background:none;color:var(--silver);cursor:pointer}
+.btn.primary{background:var(--red);border-color:var(--red);color:var(--on-accent)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(var(--accent-rgb),.25)}
+</style>
+<header id="top">
+  <svg id="radar" viewBox="0 0 400 400" aria-hidden="true">
+    <defs><linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--red);stop-opacity:0"/><stop offset="1" style="stop-color:var(--red);stop-opacity:.45"/></linearGradient></defs>
+    <g fill="none" style="stroke:var(--line)" stroke-width="1">
+      <circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="140"/><circle cx="200" cy="200" r="90"/><circle cx="200" cy="200" r="40"/>
+      <path d="M200 10V390M10 200H390"/>
+    </g>
+    <path class="sweep" d="M200 200 L390 200 A190 190 0 0 0 340 66 Z" fill="url(#sw)"/>
+    <g style="fill:var(--red)">
+      <circle class="blip" cx="290" cy="120" r="3.5" style="animation-delay:.2s"/>
+      <circle class="blip" cx="130" cy="260" r="3.5" style="animation-delay:2.4s"/>
+      <circle class="blip" cx="250" cy="300" r="3.5" style="animation-delay:3.6s"/>
+      <circle class="blip" cx="110" cy="130" r="3.5" style="animation-delay:5s"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <p class="tag">// Bug bounty hunter · Red team</p>
+    <h1>Muhammed <span>Isayev</span></h1>
+    <p class="lead">I am a Bug Bounty Hunter and Web Application Security Researcher focused on identifying, analyzing, and reporting security vulnerabilities in web applications.</p>
+  </div>
+</header>
+
+<style>
+.banner{overflow:hidden;border-block:1px solid var(--line);background:var(--panel);padding:16px 0;white-space:nowrap}
+.banner .track{display:inline-flex;align-items:center;gap:32px;font-family:var(--display);font-size:clamp(1.8rem,4.5vw,3rem);letter-spacing:.05em;text-transform:uppercase;will-change:transform}
+.banner .track span{color:transparent;-webkit-text-stroke:1px var(--muted)}
+.banner .track span.f{color:var(--silver);-webkit-text-stroke:0}
+.banner .track i{font-style:normal;color:var(--red);font-size:.7em}
+</style>
+<div class="banner" aria-hidden="true"><div class="track" data-dir="-1" data-words="BUG BOUNTY|WEB APP SECURITY|RED TEAM|PENETRATION TESTING"></div></div>
+
+<style>
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+.about-grid p{color:var(--muted);margin-bottom:16px}
+.about-grid p b{color:var(--silver);font-weight:600}
+.box{background:var(--panel);border:1px solid var(--line);padding:24px}
+.box h3{font-size:1.3rem;margin-bottom:14px;color:var(--red)}
+.box ul{list-style:none;padding:0;display:grid;gap:10px;font-size:.95rem}
+.box li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.box li span:first-child{color:var(--muted);font-family:var(--mono);font-size:.78rem}
+.spec{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+.spec .osint{border-color:var(--red)}
+.spec em{font-style:normal;background:var(--red);color:var(--on-accent);padding:1px 7px;margin-left:6px;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}
+.spec span{font-family:var(--mono);font-size:.76rem;border:1px solid var(--line);padding:5px 12px;background:var(--panel)}
+@media(max-width:780px){.about-grid{grid-template-columns:1fr}}
+</style>
+<section id="about">
+  <div class="wrap">
+    <p class="tag">// 01 About</p>
+    <h2>Who I am</h2>
+    <div class="about-grid">
+      <div>
+        <p>I'm a <b>cybersecurity enthusiast</b> focused on Web Application Security and vulnerability research. I specialize in exploring how web applications work, identifying security weaknesses, and understanding how they can be exploited and mitigated.</p>
+                <p class="tag" style="margin-top:26px">Specializations</p>
+        <div class="spec"><span>Offensive security</span><span>Red team operations</span><span>Web application security</span><span>Penetration testing</span><span>Vulnerability researcher</span><span>Bug bounty hunting</span><span class="osint">Pro Flag Player</span></div>
+      </div>
+      <div class="box">
+        <h3>Quick facts</h3>
+        <ul>
+          <li><span>Location</span><span>Baku, Azerbaijan</span></li>
+          <li><span>Focus</span><span>Bug bounty · Red team</span></li>
+          <li><span>Languages</span><span>AZ · EN</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="banner"><div class="track" data-dir="1" data-words="RECON|EXPLOIT|ESCALATE|REPORT" aria-hidden="true"></div></div>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.sg{background:var(--panel);border:1px solid var(--line);padding:22px}
+.sg h3{font-size:1.25rem;color:var(--red);margin-bottom:14px}
+.sg ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sg li{font-family:var(--mono);font-size:.8rem;border:1px solid var(--line);padding:6px 12px;transition:.2s}
+.sg li:hover{border-color:var(--red);transform:translateY(-2px)}
+</style>
+<section id="skills">
+  <div class="wrap">
+    <p class="tag">// 02 Skills</p>
+    <h2>Core skills</h2>
+    <div class="sk">
+      <div class="sg"><h3>Web Application Security</h3><ul><li>SQL Injection</li><li>XSS</li><li>IDOR</li><li>SSRF</li><li>Authentication</li><li>Access Control</li><li>CSRF</li><li>Business Logic Flaws</li><li>File Upload Vulnerabilities</li></ul></div>
+      <div class="sg"><h3>Security Concepts</h3><ul><li>Vulnerability Assessment</li><li>Web Application Research</li><li>Pentesting</li></ul></div>
+      <div class="sg"><h3>Tools</h3><ul><li>Metasploit</li><li>Burp Suite</li><li>Wireshark</li><li>BloodHound</li></ul></div>
+      <div class="sg"><h3>Systems</h3><ul><li>Linux</li><li>Windows</li><li>Command Line</li></ul></div>
+      <div class="sg"><h3>Programming</h3><ul><li>Python</li><li>SQL</li><li>Bash</li></ul></div>
+      <div class="sg"><h3>Security Research</h3><ul><li>Bug Bounty Hunting</li><li>VDP</li><li>Vulnerability Research</li><li>Black Box Pentesting</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<div class="banner"><div class="track" data-dir="-1" data-words="HANDS-ON LABS|CTF|BUG REPORTS" aria-hidden="true"></div></div>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;perspective:900px}
+.card{background:var(--panel);border:1px solid var(--line);padding:26px;display:flex;flex-direction:column;gap:12px;transition:transform .15s ease-out,border-color .2s}
+.card:hover{border-color:var(--red)}
+.card h3{font-size:1.7rem}
+.card p{color:var(--muted);font-size:.95rem;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-family:var(--mono);font-size:.7rem;color:var(--red);border:1px solid var(--line);padding:2px 8px}
+</style>
+<section id="practice">
+  <div class="wrap">
+    <p class="tag">// 03 Labs</p>
+    <h2>Hands-on labs</h2>
+    <div class="cards">
+      <article class="card" data-tilt><h3>HackTheBox</h3><p>Realistic machines and challenges for practicing offensive security.</p><div class="chips"><span>Machines</span><span>Labs</span></div></article>
+      <article class="card" data-tilt><h3>CyberWarfare Labs</h3><p>Red team labs, with a focus on Active Directory attack scenarios.</p><div class="chips"><span>Red team</span><span>Active Directory</span></div></article>
+      <article class="card" data-tilt><h3>Bug Bounty Programs</h3><p>Live programs where I hunt and report real vulnerabilities.</p><div class="chips"><span>HackerOne</span><span>Bugcrowd</span><span>Intigriti</span></div></article>
+    </div>
+  </div>
+</section>
+
+<div class="banner"><div class="track" data-dir="1" data-words="PROFILES|LINKS" aria-hidden="true"></div></div>
+
+<style>
+.linkbtns{display:flex;flex-wrap:wrap;gap:12px}
+</style>
+<section id="links">
+  <div class="wrap">
+    <p class="tag">// 04 Profiles</p>
+    <h2>Profiles</h2>
+    <!-- TODO: replace yourname in the two links below with your own profile addresses -->
+    <div class="linkbtns">
+      <a class="btn primary" href="https://www.linkedin.com/in/yourname" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/yourname" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{padding:26px 0;border-top:1px solid var(--line);font-family:var(--mono);font-size:.75rem;color:var(--muted);text-align:center}
+</style>
+<footer>© 2026 Muhammed Isayev · <a href="#top">Back to top ↑</a></footer>
+
+
+
+
+<script>
+/* banners: build repeated word tracks, then slide them with scroll position */
+(function(){
+  var tracks=[].slice.call(document.querySelectorAll('.track'));
+  tracks.forEach(function(t,k){
+    var words=t.getAttribute('data-words').split('|'),h='';
+    for(var r=0;r<8;r++)words.forEach(function(w,i){h+='<span class="'+((i+r)%2?'':'f')+'">'+w+'</span><i>✦</i>'});
+    t.innerHTML=h;
+  });
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function upd(){
+    var vh=innerHeight;
+    tracks.forEach(function(t){
+      var b=t.parentNode.getBoundingClientRect(),dir=+t.getAttribute('data-dir');
+      var p=(b.top-vh/2)*.55*dir;
+      t.style.transform='translateX('+(dir<0?p-200:p-1400)+'px)';
+    });
+  }
+  if(!reduce){addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd)}
+  upd();
+})();
+
+/* tilt cards */
+document.querySelectorAll('[data-tilt]').forEach(function(c){
+  c.addEventListener('pointermove',function(e){var b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform='rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg)'});
+  c.addEventListener('pointerleave',function(){c.style.transform=''});
+});
+
+
+/* animated network background, drifts with scroll */
+(function(){
+  var cv=document.getElementById('bg'),ctx=cv.getContext('2d'),W=0,H=0,dpr=1,nodes=[],acc='211,36,31';
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  acc=getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim()||acc;
+  function seed(){
+    nodes=[];var n=Math.round(Math.min(90,W*H/16000));
+    for(var i=0;i<n;i++)nodes.push({x:Math.random()*W,y:Math.random()*H*1.4,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,d:.3+Math.random()*.7});
+  }
+  function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);seed()}
+  function frame(){
+    var y=scrollY;ctx.clearRect(0,0,W,H);
+    var pos=nodes.map(function(n){
+      if(!reduce){n.x+=n.vx;n.y+=n.vy}
+      n.x=(n.x+W)%W;n.y=(n.y+H*1.4)%(H*1.4);
+      return {x:n.x,y:(((n.y-y*n.d*.25)%(H*1.4))+H*1.4)%(H*1.4)};
+    });
+    ctx.lineWidth=1;
+    for(var i=0;i<pos.length;i++)for(var j=i+1;j<pos.length;j++){
+      var dx=pos[i].x-pos[j].x,dy=pos[i].y-pos[j].y,d=dx*dx+dy*dy;
+      if(d<20000){ctx.strokeStyle='rgba('+acc+','+(0.22*(1-d/20000))+')';ctx.beginPath();ctx.moveTo(pos[i].x,pos[i].y);ctx.lineTo(pos[j].x,pos[j].y);ctx.stroke()}
+    }
+    ctx.fillStyle='rgba('+acc+',.55)';
+    pos.forEach(function(q){ctx.beginPath();ctx.arc(q.x,q.y,2,0,6.283);ctx.fill()});
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  size();
+  addEventListener('resize',function(){size();if(reduce)frame()});
+  if(reduce){addEventListener('scroll',frame,{passive:true})}
+  frame();
+})();
+
+</script>
+</body>
+</html>
